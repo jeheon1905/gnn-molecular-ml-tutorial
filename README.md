@@ -12,6 +12,23 @@ Graph Neural Networks (GNN)을 활용한 분자 특성 예측 학습 자료입�
   3. `freesolv_finetune_tutorial.ipynb`
      → FreeSolv 데이터셋에서 GCN fine-tuning
        → Pretraining 유무에 따른 학습 곡선 비교
+  - `00_check_environment.ipynb`
+     → 실습 전 환경 점검용. 버전·데이터·체크포인트·학습 속도를 PASS/FAIL 로 확인
+
+- **legacy/**: 2026년 캠프에서 동작을 확인한 노트북 원본 (복귀용, 수정하지 않음)
+
+## ☁️ Google Colab 에서 바로 실행
+
+설치 없이 브라우저에서 실습할 수 있습니다 (`practice-colab` 브랜치).
+각 노트북 맨 앞의 설치 셀을 한 번 실행한 뒤 진행하세요.
+
+| 노트북 | 열기 |
+|---|---|
+| 1. RDKit 분자 그래프 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jeheon1905/gnn-molecular-ml-tutorial/blob/practice-colab/notebooks/rdkit_molecular_graph_tutorial.ipynb) |
+| 2. GCN 기초 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jeheon1905/gnn-molecular-ml-tutorial/blob/practice-colab/notebooks/gcn_basics_tutorial.ipynb) |
+| 3. FreeSolv Fine-tuning | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jeheon1905/gnn-molecular-ml-tutorial/blob/practice-colab/notebooks/freesolv_finetune_tutorial.ipynb) |
+
+> 3번 노트북은 학습을 돌리므로 **런타임 > 런타임 유형 변경 > T4 GPU** 를 권장합니다.
 
 - **external/MolCLR**
   Self-supervised molecular representation learning framework
@@ -209,11 +226,14 @@ gnn-molecular-ml-tutorial/
 ├── external/
 │   └── MolCLR/                    # MolCLR 프레임워크 (submodule)
 ├── notebooks/
+│   ├── 00_check_environment.ipynb  # 실습 전 환경 점검
 │   ├── rdkit_molecular_graph_tutorial.ipynb
 │   ├── gcn_basics_tutorial.ipynb
 │   └── freesolv_finetune_tutorial.ipynb
+├── legacy/                         # 2026년 캠프 노트북 원본 (복귀용)
 ├── data/
 │   └── freesolv/                  # FreeSolv 데이터셋
+├── env_setting.jetson.sh           # Jetson 환경 설치 스크립트
 └── README.md
 ```
 
