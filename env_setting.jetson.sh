@@ -23,7 +23,11 @@ pip install "numpy<2.0"
 pip install torch_geometric==2.7.0
 
 # Dependencies 설치
-conda install -y -c conda-forge rdkit=2024.09.6 seaborn
+# numpy 를 여기서도 고정해야 한다. 위의 pip install "numpy<2.0" 만으로는
+# 이 conda install 이 numpy 2.x 로 덮어써 버린다 (conda 는 pip 가 설치한 numpy 를
+# 자기 의존성으로 인정하지 않는다). torch 2.2.2 는 numpy 1.x ABI 로 빌드되어
+# numpy 2.x 와 조합하면 tensor.numpy() 결과의 속성 접근부터 깨진다.
+conda install -y -c conda-forge rdkit=2024.09.6 seaborn "numpy<2"
 pip install scikit-learn==1.4.2 pandas matplotlib
 
 # Jupyter kernel 등록
