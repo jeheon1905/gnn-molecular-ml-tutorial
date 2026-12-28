@@ -16,7 +16,11 @@ conda activate gnn-tutorial
 # PyTorch & PyG 설치
 pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
 pip install "numpy<2.0"
-pip install torch_geometric
+# 2026년 캠프에서 Jetson 동작을 확인한 시점의 PyG 버전으로 고정한다.
+# 고정하지 않으면 2.8.x 가 설치되는데, torch 2.2.2 와의 조합은 검증된 적이 없다.
+# (Colab 용 practice-colab 브랜치에서는 반대로 고정하지 않는다 — torch 가 최신이라
+#  옛 PyG 를 고정하면 오히려 import 가 깨진다)
+pip install torch_geometric==2.7.0
 
 # Dependencies 설치
 conda install -y -c conda-forge rdkit=2024.09.6 seaborn
